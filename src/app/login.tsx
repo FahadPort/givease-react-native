@@ -19,7 +19,7 @@ import { Text, TextInput } from "../components/poppins";
 const { width } = Dimensions.get("window");
 
 // Replace this with the Laravel application's login API endpoint.
-const LOGIN_API_URL = "https://demo-web-preview.com/givease/api/login-api";
+const LOGIN_API_URL = "https://demo-web-preview.com/givease/api/login";
 
 export default function LoginScreen() {
   const [email, setEmail] = useState("");
@@ -39,18 +39,16 @@ export default function LoginScreen() {
 
     setLoading(true);
     try {
+      const formData = new FormData();
+      formData.append("email", email.trim());
+      formData.append("password", password);
+
       const response = await fetch(LOGIN_API_URL, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify({
-          email: email.trim(),
-          password: password,
-          // Uncomment this field if the API requires a device name:
-          // device_name: "mobile-app",
-        }),
+        body: formData,
       });
 
       const data = await response.json();
@@ -76,18 +74,10 @@ export default function LoginScreen() {
       }
 
       // Save the authentication token and user details securely on the device.
-      // Save the authentication token and user details securely on the device.
       await SecureStore.setItemAsync("auth_token", String(token));
       if (user) {
         await SecureStore.setItemAsync("auth_user", JSON.stringify(user));
       }
-
-      // 👇 Temporary check: login ke waqt console mein token & user verify karein
-      const savedToken = await SecureStore.getItemAsync("auth_token");
-      const savedUser = await SecureStore.getItemAsync("auth_user");
-      console.log("Login Success - Raw Response:", data);
-      console.log("Saved auth_token:", savedToken);
-      console.log("Saved auth_user:", savedUser);
 
       router.replace("/tabs/home");
     } catch (error) {

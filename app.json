@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "y",
+    "name": "Givease",
     "slug": "y",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/splashscreen/icon.png",
+    "icon": "./assets/images/splashscreen/splash-icon-white.png",
     "scheme": "y",
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -17,14 +17,14 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/splashscreen/icon.png"
+        "foregroundImage": "./assets/images/splashscreen/splash-icon-white.png"
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.devfahad001.y"
     },
     "web": {
       "output": "server",
-      "favicon": "./assets/images/splashscreen/icon.png"
+      "favicon": "./assets/images/splashscreen/splash-icon-white.png"
     },
     "plugins": [
       "expo-router",
@@ -32,7 +32,7 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#208AEF",
-          "image": "./assets/images/splashscreen/icon.png",
+          "image": "./assets/images/splashscreen/splash-icon-white.png",
           "imageWidth": 76
         }
       ],

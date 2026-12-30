@@ -86,7 +86,7 @@ export default function OnboardingScreen() {
           activeOpacity={0.85}
           style={styles.ctaButton}
           onPress={() => {
-            router.push("/create-account");
+            router.push("/tabs/home");
           }}
         >
           <Text style={styles.ctaText}>Get Started</Text>
