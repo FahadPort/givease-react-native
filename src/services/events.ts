@@ -40,7 +40,7 @@ type ApiEvent = {
 };
 
 const API_URL = "https://demo-web-preview.com/givease/api/get-events";
-const ASSET_BASE_URL = "https://demo-web-preview.com/givease/public/";
+const ASSET_BASE_URL = "+/public/";
 
 const toAssetUrl = (path: string | null | undefined) => {
   if (!path) return null;
@@ -92,13 +92,13 @@ export const mapApiEvent = (event: ApiEvent): AppEvent => {
   const organizer =
     event.user_templates?.[0]?.receive_email?.trim() || "Givease";
   const category =
-    [event.category, event.event_category, event.event_mode].find(
-      (value) => typeof value === "string" && value.trim().length > 0,
-    )?.trim() || "In-Person";
+    [event.category, event.event_category, event.event_mode]
+      .find((value) => typeof value === "string" && value.trim().length > 0)
+      ?.trim() || "In-Person";
   const eventType =
-    [event.event_type, event.eventType, event.type].find(
-      (value) => typeof value === "string" && value.trim().length > 0,
-    )?.trim() || null;
+    [event.event_type, event.eventType, event.type]
+      .find((value) => typeof value === "string" && value.trim().length > 0)
+      ?.trim() || null;
 
   return {
     id: String(event.id),
@@ -130,13 +130,16 @@ export const useEvents = () => {
     try {
       const response = await fetch(API_URL);
       const payload = await response.json();
-      if (!response.ok || !payload.status) {
+      const apiEvents = Array.isArray(payload.event)
+        ? payload.event
+        : Array.isArray(payload.data?.events)
+          ? payload.data.events
+          : null;
+
+      if (!response.ok || payload.status === false || !apiEvents) {
         throw new Error(payload.message || "Unable to load events.");
       }
 
-      const apiEvents = Array.isArray(payload.data?.events)
-        ? payload.data.events
-        : [];
       setEvents(apiEvents.map(mapApiEvent));
     } catch (loadError) {
       setError(
